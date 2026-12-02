@@ -16,6 +16,7 @@ resources:
 dependency_cmd: python -m pip install -r requirements.txt
 build_cmd: |
   python manage.py collectstatic --noinput
+test_cmd: python manage.py test
 release_cmd: python manage.py migrate --noinput
 start_cmd: |
   python -m gunicorn backend.wsgi:application --bind 0.0.0.0:${PORT:-8080} --workers ${GUNICORN_WORKERS:-2} --worker-class ${GUNICORN_WORKER_CLASS:-gevent}
